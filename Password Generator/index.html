@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Password Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app-container">
+    <div class="card">
+
+      <div class="header">
+        <div class="icon-box">🔐</div>
+        <h1>Password Generator</h1>
+        <p>Create a strong and secure password instantly.</p>
+      </div>
+
+      <div class="password-section">
+        <label for="password">Your Password</label>
+
+        <div class="password-box">
+          <input
+            type="text"
+            id="password"
+            readonly
+            placeholder="Generate your password"
+            aria-label="Generated password"
+          >
+          <button id="copyBtn" class="copy-btn" type="button">
+            Copy
+          </button>
+        </div>
+
+        <span id="copyMessage" class="copy-message" aria-live="polite"></span>
+      </div>
+
+      <div class="length-section">
+        <div class="length-header">
+          <label for="lengthSlider">Password Length</label>
+          <span id="lengthValue">12</span>
+        </div>
+
+        <input
+          type="range"
+          id="lengthSlider"
+          min="6"
+          max="32"
+          value="12"
+        >
+      </div>
+
+      <div class="options-section">
+        <h3>Character Options</h3>
+
+        <label class="option">
+          <span>Uppercase Letters (A-Z)</span>
+          <input type="checkbox" id="uppercase" checked>
+        </label>
+
+        <label class="option">
+          <span>Lowercase Letters (a-z)</span>
+          <input type="checkbox" id="lowercase" checked>
+        </label>
+
+        <label class="option">
+          <span>Numbers (0-9)</span>
+          <input type="checkbox" id="numbers" checked>
+        </label>
+
+        <label class="option">
+          <span>Symbols (!@#$%^&*)</span>
+          <input type="checkbox" id="symbols">
+        </label>
+      </div>
+
+      <div id="warningMessage" class="warning-message" aria-live="polite"></div>
+
+      <div class="strength-section">
+        <div class="strength-header">
+          <span>Password Strength</span>
+          <span id="strengthText">Medium</span>
+        </div>
+
+        <div class="strength-meter">
+          <div id="strengthBar" class="strength-bar"></div>
+        </div>
+      </div>
+
+      <button id="generateBtn" class="generate-btn" type="button">
+        Generate Password
+      </button>
+
+      <footer>
+        <p>Designed for better password security.</p>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
